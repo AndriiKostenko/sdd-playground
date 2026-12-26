@@ -32,6 +32,7 @@ async function route(loans: Loans, request: IncomingMessage, response: ServerRes
   }
   if (known && request.method === 'GET' && id && action === undefined) return send(response, 200, loans.get(id));
   if (known && request.method === 'POST' && id && action === 'return') return send(response, 200, loans.giveBack(id));
+  if (known && request.method === 'POST' && id && action === 'renew') return send(response, 200, loans.renew(id));
   send(response, 404, { error: 'Not found' });
 }
 
