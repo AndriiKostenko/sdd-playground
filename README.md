@@ -19,6 +19,7 @@ npm start
 | `POST /loans` with `{"bookId": "…", "memberId": "…"}` | Lends a book for 14 days |
 | `GET /loans/:id` | Shows a loan |
 | `POST /loans/:id/return` | Returns the book |
+| `POST /loans/:id/renew` | Adds 14 days to the due date, at most 2 times, not for a returned or overdue loan |
 
 Loans are kept in memory and are lost on restart.
 
